@@ -1,0 +1,73 @@
+.header-container {
+  width: 100%;
+  font-family: "Georgia", serif;
+}
+
+/* TOP BANNER */
+.top-banner {
+  background-color: #c65d2e;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* MAIN HEADER */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #f5f5f5;
+}
+
+/* LOGO */
+.logo {
+  font-size: 32px;
+  font-weight: 500;
+  color: #7a5c2e;
+}
+
+/* ICONS */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  color: #c65d2e;
+}
+
+.wishlist {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #c65d2e;
+  color: white;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 12px 10px;
+  background: #fff;
+  font-size: 15px;
+  color: #c65d2e;
+  border-top: 1px solid #eee;
+}
+
+.navbar span {
+  cursor: pointer;
+}
+
+.navbar span:hover {
+  text-decoration: underline;
+}
