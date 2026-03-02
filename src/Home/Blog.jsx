@@ -72,7 +72,7 @@ export default function Blog() {
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="min-w-[280px] max-w-[280px] flex-shrink-0 group"
+                className="min-w-70 max-w-70 shrink-0 group"
               >
                 {/* Card */}
                 <div className="bg-white shadow-md overflow-hidden">
@@ -82,7 +82,7 @@ export default function Blog() {
                     <img
                       src={cat.img}
                       alt={cat.title}
-                      className="w-full h-[240px] object-cover transition duration-500 group-hover:scale-105"
+                      className="w-full h-60 object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
 
