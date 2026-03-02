@@ -4,6 +4,7 @@ import { Routes,Route, Outlet } from 'react-router-dom'
 import Home from './Home/Home'
 import LovedByCustomers from './lovedby/Lovedby'
 import Footer from './Home/Footer'
+import CollectionPage from './Home/CollectionPage'
 
 const App = () => {
   const NewLaunches = () => <h1 className="p-10 text-2xl">New Launches</h1>;
@@ -24,15 +25,16 @@ const Wellness = () => <h1 className="p-10 text-2xl">Wellness</h1>;
 
    <Routes>
       <Route path="/" element={<Home />} />
-        <Route path="/new-launches" element={<NewLaunches />} />
-        <Route path="/gheesutra" element={<Gheesutra />} />
-        <Route path="/bestsellers" element={<Bestsellers />} />
-        <Route path="/face-lip" element={<FaceLip />} />
-        <Route path="/body-hair" element={<BodyHair />} />
-        <Route path="/gifts" element={<Gifts />} />
-        <Route path="/concern" element={<Concern />} />
-        <Route path="/skin-type" element={<SkinType />} />
-        <Route path="/wellness" element={<Wellness />} />
+        {/* <Route path="/new-launches" element={<CollectionPage />} />
+        <Route path="/gheesutra" element={<CollectionPage />} />
+        <Route path="/bestsellers" element={<CollectionPage />} />
+        <Route path="/face-lip" element={<CollectionPage />} />
+        <Route path="/body-hair" element={<CollectionPage />} />
+        <Route path="/gifts" element={<CollectionPage />} />
+        <Route path="/concern" element={<CollectionPage />} />
+        <Route path="/skin-type" element={<CollectionPage />} />
+        <Route path="/wellness" element={<CollectionPage />} /> */}
+        <Route path="/:category" element={<CollectionPage />} />
       </Routes>
    
   

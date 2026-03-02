@@ -1,10 +1,21 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaUser, FaSearch, FaHeart, FaShoppingBag, FaBars, FaTimes } from "react-icons/fa";
+import {
+  FaUser,
+  FaSearch,
+  FaHeart,
+  FaShoppingBag,
+  FaBars,
+  FaTimes,
+} from "react-icons/fa";
 import logo from "../assets/shenkara.png";
+import { useShop } from "../Home/ShopContext"; // ✅ make sure path is correct
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showCart, setShowCart] = useState(false); // ✅ for mini cart
+
+  const { cart, wishlist, removeFromCart, cartTotal } = useShop();
 
   const navLinks = [
     { name: "New Launches", path: "/new-launches" },
@@ -15,7 +26,7 @@ const Header = () => {
     { name: "Gifts And Combos", path: "/gifts" },
     { name: "Shop By Concern", path: "/concern" },
     { name: "Shop By Skin Type", path: "/skin-type" },
-    { name: "Wellness", path: "/wellness" }
+    { name: "Wellness", path: "/wellness" },
   ];
 
   return (
@@ -38,7 +49,10 @@ const Header = () => {
         </div>
 
         {/* LOGO */}
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
+        <Link
+          to="/"
+          className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center"
+        >
           <img
             src={logo}
             alt="Shankara Logo"
@@ -51,14 +65,80 @@ const Header = () => {
           <FaUser className="hidden md:block cursor-pointer text-xl" />
           <FaSearch className="cursor-pointer text-xl" />
 
-          <div className="relative cursor-pointer">
+          {/* ❤️ WISHLIST */}
+          <Link to="/wishlist" className="relative cursor-pointer">
             <FaHeart className="text-xl" />
-            <span className="absolute -top-2 -right-2 bg-[#c65d2e] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
-              0
-            </span>
-          </div>
+            {wishlist.length > 0 && (
+              <span className="absolute -top-2 -right-2 bg-[#c65d2e] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
+                {wishlist.length}
+              </span>
+            )}
+          </Link>
 
-          <FaShoppingBag className="text-xl cursor-pointer" />
+          {/* 🛒 CART WITH MINI DROPDOWN */}
+          <div
+            className="relative"
+            onMouseEnter={() => setShowCart(true)}
+            onMouseLeave={() => setShowCart(false)}
+          >
+            <Link to="/cart" className="relative cursor-pointer">
+              <FaShoppingBag className="text-xl" />
+              {cart.length > 0 && (
+                <span className="absolute -top-2 -right-2 bg-[#c65d2e] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
+                  {cart.length}
+                </span>
+              )}
+            </Link>
+
+            {/* MINI CART */}
+            {showCart && (
+              <div className="absolute right-0 mt-4 w-80 bg-white shadow-xl rounded-lg p-4 z-50">
+                <h3 className="font-semibold mb-3">Shopping Cart</h3>
+
+                {cart.length === 0 ? (
+                  <p className="text-sm text-gray-500">Cart is empty</p>
+                ) : (
+                  <>
+                    <div className="max-h-60 overflow-y-auto">
+                      {cart.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex justify-between items-center mb-3 border-b pb-2"
+                        >
+                          <div>
+                            <p className="text-sm">{item.name}</p>
+                            <p className="text-xs text-gray-500">
+                              ₹{item.price}
+                            </p>
+                          </div>
+
+                          <button
+                            onClick={() => removeFromCart(item.id)}
+                            className="text-red-500 text-xs"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* TOTAL */}
+                    <div className="mt-4 border-t pt-3 flex justify-between font-semibold">
+                      <span>Total:</span>
+                      <span>₹{cartTotal}</span>
+                    </div>
+
+                    <Link
+                      to="/cart"
+                      className="block text-center mt-4 bg-[#c65d2e] text-white py-2 rounded hover:bg-[#a84d26]"
+                    >
+                      View Cart
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -76,11 +156,16 @@ const Header = () => {
       </nav>
 
       {/* MOBILE MENU */}
-      <div className={`fixed inset-0 bg-white z-50 transform transition-transform duration-300 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} md:hidden`}>
+      <div
+        className={`fixed inset-0 bg-white z-50 transform transition-transform duration-300 ${
+          isMenuOpen ? "translate-x-0" : "-translate-x-full"
+        } md:hidden`}
+      >
         <div className="p-6">
-
           <div className="flex justify-between items-center mb-8">
-            <span className="text-xl font-medium text-[#7a5c2e]">Menu</span>
+            <span className="text-xl font-medium text-[#7a5c2e]">
+              Menu
+            </span>
             <FaTimes
               className="text-[#c65d2e] text-2xl cursor-pointer"
               onClick={() => setIsMenuOpen(false)}
@@ -99,7 +184,6 @@ const Header = () => {
               </Link>
             ))}
           </div>
-
         </div>
       </div>
 
